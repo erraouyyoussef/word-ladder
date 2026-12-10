@@ -1,0 +1,133 @@
+/* ---------- Animations ---------- */
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(.995); } to { opacity: 1; transform: none; } }
+  @keyframes wordIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  @keyframes wordOut { to { opacity: 0; transform: translateX(16px); height: 0; min-height: 0; margin: 0; padding: 0; } }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(.985) rotate(-.3deg); } to { opacity: 1; transform: none; } }
+  @keyframes timerPulse { from { transform: scale(1); } to { transform: scale(1.014); } }
+  @keyframes alarmWiggle { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
+  @keyframes challengeIn { from { opacity: 0; transform: translateY(-5px) scale(.99); } to { opacity: 1; transform: none; } }
+  @keyframes challengeButton { 0%,100% { transform: scale(1); } 50% { transform: scale(1.013); } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+  @keyframes flashFade { 0% { opacity: 0; } 16% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes criticalVignette {
+    from { box-shadow: inset 0 0 35px 4px rgba(230,57,70,.12); }
+    to { box-shadow: inset 0 0 90px 18px rgba(230,57,70,.4); }
+  }
+  @keyframes cardCritical {
+    from { box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 0 0 1px rgba(255,255,255,.35) inset; }
+    to { box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 0 0 5px rgba(230,57,70,.28) inset; }
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes confettiFall { to { transform: translate3d(var(--drift, 20px), 108vh, 0) rotate(760deg); opacity: .8; } }
+  @keyframes crownBob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .home-shell { gap: 34px; }
+    .difficulty-card { min-height: 111px; }
+    .game-layout { grid-template-columns: minmax(0, 1.08fr) minmax(335px, .92fr); }
+    .ladder-scroll { max-height: min(50vh, 470px); }
+  }
+
+  @media (max-width: 920px) {
+    .home-shell { grid-template-columns: 1fr; margin-top: 36px; }
+    .hero { max-width: 720px; margin: 0 auto; width: 100%; }
+    .hero-title { font-size: clamp(3.6rem, 13vw, 6.6rem); }
+    .setup-card { max-width: 620px; justify-self: center; margin-top: 2px; transform: none; }
+    .home-footer { flex-wrap: wrap; justify-content: center; text-align: center; }
+    .game-layout { grid-template-columns: 1fr; }
+    .control-panel { order: 1; border-left: 0; border-bottom: 2px dashed rgba(27,36,48,.16); }
+    .ladder-panel { order: 2; }
+    .ladder-scroll { max-height: 330px; }
+    .turn-banner { max-width: none; }
+    .timers { grid-template-columns: 1fr 1fr; }
+    .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .target-strip { margin-top: 12px; }
+  }
+
+  @media (max-width: 680px) {
+    .home-nav { align-items: flex-start; }
+    .mini-brand { font-size: .79rem; }
+    .mini-brand-mark { width: 37px; height: 37px; font-size: .78rem; }
+    .nav-actions { gap: 5px; }
+    .nav-btn { padding: 7px 10px; font-size: .64rem; }
+    .home-screen { padding-inline: 14px; }
+    .game-topbar { flex-wrap: wrap; row-gap: 7px; padding-top: 8px; }
+    .top-left { width: 100%; }
+    .game-brand { margin-right: auto; }
+    .round-chip { margin-left: 0; }
+    .score-strip { order: 3; max-width: calc(100vw - 92px); }
+    .top-actions { margin-left: auto; }
+    .game-screen { padding-inline: 7px; }
+    .game-card { border-width: 3px; border-radius: 14px; }
+    .control-panel, .ladder-panel { padding: 13px; }
+    .ladder-heading h2 { font-size: clamp(1.75rem, 7.5vw, 2.5rem); }
+    .step-counter { min-width: 67px; padding: 5px 6px; }
+    .step-counter span { font-size: .9rem; }
+    .timers { gap: 6px; }
+    .timer-card { padding: 7px 8px 8px; }
+    .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ladder-scroll { max-height: 310px; min-height: 190px; }
+    .board-word { font-size: clamp(1.72rem, 8vw, 2.4rem); }
+    .word-author { font-size: .51rem; }
+    .target-strip { min-height: 55px; padding: 7px 10px; }
+    .target-word { font-size: 1.75rem; }
+    .target-note { font-size: .65rem; }
+    .home-footer { margin-top: 28px; font-size: .56rem; }
+  }
+
+  @media (max-width: 480px) {
+    .home-screen { padding-top: 13px; }
+    .mini-brand small { display: none; }
+    .nav-btn .btn-label { display: none; }
+    .nav-btn { width: 42px; padding: 0; }
+    .hero-title { font-size: clamp(3.2rem, 19vw, 5.2rem); }
+    .hero-copy { font-size: .91rem; }
+    .hero-board { padding: 17px 14px 14px; }
+    .mini-ladder { padding-right: 38px; }
+    .difficulty-grid { grid-template-columns: 1fr; }
+    .difficulty-card { min-height: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px; padding: 9px 10px; }
+    .diff-top { display: contents; }
+    .diff-name { order: 1; }
+    .diff-size { order: 2; grid-column: 3; grid-row: 1 / span 2; }
+    .diff-desc { order: 3; grid-column: 1 / span 2; margin-top: 0; }
+    .diff-detail { display: none; }
+    .setup-card { padding: 19px 15px 17px; }
+    .setup-heading { align-items: flex-start; }
+    .setup-heading small { display: none; }
+    .name-grid { grid-template-columns: 1fr; }
+    .game-brand span { display: none; }
+    .score-strip { max-width: calc(100vw - 58px); }
+    .game-topbar .icon-btn, .game-topbar .nav-btn { width: 37px; min-height: 37px; }
+    .roster { gap: 5px; }
+    .player-card { min-height: 41px; padding: 5px 6px; }
+    .player-score { font-size: .8rem; }
+    .modal-actions .btn { flex-basis: 100%; }
+    .modal-card { padding: 24px 17px 18px; }
+    .challenge-panel { grid-template-columns: auto 1fr auto; padding: 9px; }
+    .challenge-sub { display: none; }
+    .challenge-copy strong { font-size: .9rem; }
+    .input-row { gap: 6px; }
+    #wordInput { height: 49px; font-size: 1.45rem; padding-inline: 8px; letter-spacing: .12em; }
+    .submit-btn { min-width: 80px; padding: 7px 7px; font-size: .61rem; }
+    .prompt-line { font-size: .48rem; }
+    .target-mini { display: none; }
+    .home-footer span:last-child { display: none; }
+  }
+
+  @media (max-width: 360px) {
+    .game-topbar .top-actions { gap: 3px; }
+    .round-chip { padding-inline: 8px; }
+    .screen-critical .pulse-layer { opacity: .8; }
+    .timer-label { font-size: .48rem; }
+    .timer-label span:last-child { font-size: .82rem; }
+    .submit-btn { min-width: 72px; font-size: .56rem; }
+    .board-word { font-size: 1.55rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    body.screen-critical .pulse-layer { animation: none; box-shadow: inset 0 0 70px 12px rgba(230,57,70,.3); }
+    body.screen-critical .game-card { animation: none; }
+  }

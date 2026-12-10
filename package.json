@@ -1,0 +1,24 @@
+﻿{
+  "name": "word-ladder",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Word Ladder - local and online multiplayer word ladder game",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "check": "node --check server/index.js && node --check server/roomManager.js && node --check server/gameEngine.js && node --check shared/wordData.js && node --check shared/rules.js && node --check public/js/main.js && node --check public/js/onlineGame.js && node --check public/js/localGame.js && node --check public/js/render.js && node --check public/js/ui.js && node --check public/js/audio.js && node --check public/js/utils.js",
+    "test": "node tests/integration.mjs && node tests/engine.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Word Ladder - a 2-4 player word game of one-letter moves, bluffs, challenges, and buzzer-beating finishes. Play locally or in a private online room.">
+<title>Word Ladder</title>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/online.css">
+<link rel="stylesheet" href="/css/game.css">
+<link rel="stylesheet" href="/css/overlays.css">
+<link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+<div id="app">
+  <section id="homeScreen" class="screen home-screen">
+    <nav class="home-nav">
+      <div class="mini-brand">
+        <span class="mini-brand-mark" aria-hidden="true">WL</span>
+        <span>WORD LADDER</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="homeSoundBtn" class="icon-btn" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+        <button type="button" id="homeRulesBtn" class="nav-btn"><span aria-hidden="true">?</span><span class="btn-label">How to play</span></button>
+        <button type="button" id="homeSettingsBtn" class="nav-btn"><span aria-hidden="true">⚙</span><span class="btn-label">Settings</span></button>
+      </div>
+    </nav>
+
+    <main class="home-shell">
+      <section class="hero">
+        <div class="hero-kicker"><span class="live-dot"></span> Now playing · 2–4 players</div>
+        <h1 class="hero-title"><span>WORD</span><span>LADDER</span></h1>
+        <p class="hero-copy">A word game of one-letter moves, bold bluffs, and buzzer-beating finishes. Pass one device around the table or open a private room and play from anywhere.</p>
+
+        <div class="hero-board" aria-hidden="true">
+          <span class="film-strip-label">LADDER 01</span>
+          <div class="mini-ladder">
+            <span class="mini-word start">FIRE</span>
+            <span class="mini-arrow">→</span>
+            <span class="mini-word">FARE</span>
+            <span class="mini-arrow">→</span>
+            <span class="mini-word">CARE</span>
+            <span class="mini-arrow">→</span>
+            <span class="mini-word">CORE</span>
+            <span class="mini-arrow">→</span>
+            <span class="mini-word">COLE</span>
+            <span class="mini-arrow">→</span>
+            <span class="mini-word target">COLD</span>
+          </div>
+          <div class="mini-note">one letter at a time!</div>
+        </div>
+
+        <div class="hero-pills" aria-label="Game highlights">
+          <span>⏱ 60-second rounds</span>
+          <span>🚨 challenge bluff words</span>
+          <span>🌐 private online rooms</span>
+        </div>
+      </section>
+
+      <section class="setup-card" aria-labelledby="setupTitle">
+        <div class="setup-heading">
+          <span id="setupTitle">SET THE TABLE</span>
+          <small>No. 01 · The setup</small>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Play mode">
+          <button type="button" id="modeLocalBtn" class="mode-tab is-selected" role="tab" aria-selected="true" aria-controls="localSetup">PASS &amp; PLAY</button>
+          <button type="button" id="modeOnlineBtn" class="mode-tab" role="tab" aria-selected="false" aria-controls="onlineSetup">ONLINE ROOM</button>
+        </div>
+
+        <div id="localSetup">
+          <form id="setupForm" novalidate>
+            <fieldset class="setup-group">
+              <legend>1. How many players?</legend>
+              <div id="playerCountControl" class="segmented" role="group" aria-label="Number of players">
+                <button type="button" data-count="2" class="is-selected" aria-pressed="true">2</button>
+                <button type="button" data-count="3" aria-pressed="false">3</button>
+                <button type="button" data-count="4" aria-pressed="false">4</button>
+              </div>
+              <div id="nameFields" class="name-grid"></div>
+            </fieldset>
+
+            <fieldset class="setup-group">
+              <legend>2. Pick a difficulty</legend>
+              <div id="difficultyControl" class="difficulty-grid" role="group" aria-label="Difficulty">
+                <button type="button" class="difficulty-card is-selected" data-difficulty="easy" style="--diff-color:#1d9a57" aria-pressed="true">
+                  <span class="diff-top"><span class="diff-name">EASY</span><span class="diff-size">4</span></span>
+                  <span class="diff-desc">Warm-up words</span>
+                  <span class="diff-detail">FIRE → COLD</span>
+                </button>
+                <button type="button" class="difficulty-card" data-difficulty="medium" style="--diff-color:#d97706" aria-pressed="false">
+                  <span class="diff-top"><span class="diff-name">MEDIUM</span><span class="diff-size">5</span></span>
+                  <span class="diff-desc">Twisty ladders</span>
+                  <span class="diff-detail">SNAKE → TIGER</span>
+                </button>
+                <button type="button" class="difficulty-card" data-difficulty="hard" style="--diff-color:#e63946" aria-pressed="false">
+                  <span class="diff-top"><span class="diff-name">HARD</span><span class="diff-size">5</span></span>
+                  <span class="diff-desc">No repeat letter spots</span>
+                  <span class="diff-detail">STONE → SHIRT</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="setup-tip"><span aria-hidden="true">💡</span><span>You may bluff with any one-letter variation. Opponents get 10 seconds to challenge it — real words stay, fakes get erased.</span></div>
+
+            <button type="submit" id="startSeriesBtn" class="start-btn"><span>START THE SERIES</span><span class="start-arrow" aria-hidden="true">→</span></button>
+            <p class="setup-footnote">3 rounds · 1st place +2 · 2nd place +1 · most points wins</p>
+          </form>
+        </div>
+
+        <div id="onlineSetup" hidden>
+          <div class="setup-group">
+            <label class="field-label" for="onlineName">Your name</label>
+            <input id="onlineName" class="text-input" type="text" maxlength="16" autocomplete="nickname" placeholder="Player name">
+          </div>
+
+          <button type="button" id="onlineCreateBtn" class="start-btn"><span>CREATE PRIVATE ROOM</span><span class="start-arrow" aria-hidden="true">→</span></button>
+
+          <div class="online-divider"><span>or join with a code</span></div>
+
+          <div class="join-row">
+            <label for="onlineCode" class="sr-only">Room code</label>
+            <input id="onlineCode" class="code-input" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ROOM CODE">
+            <button type="button" id="onlineJoinBtn" class="btn btn-primary">JOIN ROOM</button>
+          </div>
+
+          <p id="onlineStatus" class="online-status" role="status" aria-live="polite"></p>
+          <p class="setup-footnote">Private rooms · up to 4 players · invite by link</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <span><b>WORD LADDER</b> · a one-letter-at-a-time party game</span>
+      <span>Pass the device — or pass the link</span>
+    </footer>
+  </section>
+
+  <section id="lobbyScreen" class="screen lobby-screen" hidden>
+    <nav class="home-nav">
+      <div class="mini-brand">
+        <span class="mini-brand-mark" aria-hidden="true">WL</span>
+        <span>WORD LADDER</span>
+      </div>
+      <div class="nav-actions">
+        <span id="lobbyConnectionBadge" class="connection-badge is-online" hidden>● ONLINE</span>
+        <button type="button" id="lobbySoundBtn" class="icon-btn" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+        <button type="button" id="lobbyRulesBtn" class="nav-btn"><span aria-hidden="true">?</span><span class="btn-label">How to play</span></button>
+        <button type="button" id="lobbySettingsBtn" class="nav-btn"><span aria-hidden="true">⚙</span><span class="btn-label">Settings</span></button>
+        <button type="button" id="lobbyLeaveBtn" class="nav-btn nav-btn-danger">← Leave</button>
+      </div>
+    </nav>
+
+    <main class="lobby-shell">
+      <section class="lobby-card" aria-labelledby="lobbyTitle">
+        <div class="lobby-heading">
+          <div>
+            <p class="lobby-eyebrow">PRIVATE ROOM</p>
+            <h1 id="lobbyTitle">THE WAITING ROOM</h1>
+          </div>
+          <span id="lobbyCount" class="lobby-count">1/4</span>
+        </div>
+
+        <div class="room-hero">
+          <span class="room-hero-label">ROOM CODE</span>
+          <strong id="lobbyCode" class="room-code">ABCDE</strong>
+          <button type="button" id="copyCodeBtn" class="btn btn-ghost btn-small">COPY CODE</button>
+        </div>
+
+        <div class="invite-row">
+          <label for="inviteLink" class="sr-only">Invite link</label>
+          <input id="inviteLink" type="text" readonly>
+          <button type="button" id="copyLinkBtn" class="btn btn-primary btn-small">COPY LINK</button>
+        </div>
+
+        <div class="lobby-players-heading">
+          <span>PLAYERS</span>
+          <small>At least 2 to start</small>
+        </div>
+        <div id="lobbyPlayers" class="lobby-players"></div>
+
+        <div class="lobby-settings">
+          <div class="lobby-settings-heading">
+            <span>ROOM SETTINGS</span>
+            <small id="lobbyHostNote">Only the host can change these settings.</small>
+          </div>
+
+          <div class="lobby-difficulty">
+            <span class="field-label">Difficulty</span>
+            <div id="lobbyDifficultyControl" class="segmented segmented-wide" role="group" aria-label="Room difficulty">
+              <button type="button" data-difficulty="easy" class="is-selected" aria-pressed="true">EASY</button>
+              <button type="button" data-difficulty="medium" aria-pressed="false">MEDIUM</button>
+              <button type="button" data-difficulty="hard" aria-pressed="false">HARD</button>
+            </div>
+          </div>
+
+          <div class="lobby-range-grid">
+            <div class="setting-row setting-row-compact">
+              <div class="setting-top">
+                <label for="lobbyRoundRange">Round clock</label>
+                <output class="setting-value" id="lobbyRoundOut">60s</output>
+              </div>
+              <input id="lobbyRoundRange" type="range" min="30" max="180" step="5" value="60">
+            </div>
+            <div class="setting-row setting-row-compact">
+              <div class="setting-top">
+                <label for="lobbyTurnRange">Turn timer</label>
+                <output class="setting-value" id="lobbyTurnOut">20s</output>
+              </div>
+              <input id="lobbyTurnRange" type="range" min="10" max="60" step="5" value="20">
+            </div>
+            <div class="setting-row setting-row-compact">
+              <div class="setting-top">
+                <label for="lobbyChallengeRange">Challenge window</label>
+                <output class="setting-value" id="lobbyChallengeOut">10s</output>
+              </div>
+              <input id="lobbyChallengeRange" type="range" min="3" max="20" step="1" value="10">
+            </div>
+            <div class="setting-row setting-row-compact">
+              <div class="setting-top">
+                <label for="lobbyStepsRange">Step limit</label>
+                <output class="setting-value" id="lobbyStepsOut">10 steps</output>
+              </div>
+              <input id="lobbyStepsRange" type="range" min="5" max="15" step="1" value="10">
+            </div>
+          </div>
+          <p class="settings-footnote" id="lobbySettingsNote">Changes apply when the game starts.</p>
+        </div>
+
+        <button type="button" id="lobbyStartBtn" class="start-btn lobby-start" disabled><span>WAITING FOR PLAYERS…</span><span class="start-arrow" aria-hidden="true">→</span></button>
+        <p id="lobbyHint" class="lobby-hint" role="status" aria-live="polite">Share the code — at least 2 players are needed.</p>
+      </section>
+
+      <aside class="lobby-side">
+        <h2>HOW ONLINE ROOMS WORK</h2>
+        <ol>
+          <li><strong>Create a room.</strong> You become the host and get a five-character code plus an invite link.</li>
+          <li><strong>Share the link.</strong> Friends open it in a browser, enter a name, and land in your waiting room.</li>
+          <li><strong>Start together.</strong> The host picks the difficulty and timers, then starts the series for everyone.</li>
+        </ol>
+        <div class="lobby-note">Every word, challenge, clock, and score is synchronized by the server, so all screens stay on the same rung.</div>
+      </aside>
+    </main>
+  </section>
+
+  <section id="gameScreen" class="screen game-screen" hidden>
+    <header class="game-topbar">
+      <div class="top-left">
+        <button type="button" id="gameHomeBtn" class="icon-btn with-label" aria-label="Quit game and return home"><span aria-hidden="true">←</span><span class="btn-label">Home</span></button>
+        <div class="game-brand">WORD LADDER <span id="onlineRoomChip" class="room-chip" hidden></span></div>
+      </div>
+      <div class="round-chip">ROUND <b id="roundNum">1</b><span>/</span><span id="roundTotal">3</span></div>
+      <div id="scoreStrip" class="score-strip" aria-label="Series scores"></div>
+      <div class="top-actions">
+        <span id="connectionBadge" class="connection-badge" hidden>● ONLINE</span>
+        <button type="button" id="gameRulesBtn" class="icon-btn" aria-label="Show rules">?</button>
+        <button type="button" id="gameSoundBtn" class="icon-btn" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+        <button type="button" id="gameSettingsBtn" class="icon-btn" aria-label="Open settings">⚙</button>
+      </div>
+    </header>
+
+    <main class="game-shell">
+      <div class="game-card">
+        <div class="game-layout">
+          <section class="ladder-panel" aria-labelledby="ladderTitle">
+            <div class="ladder-heading">
+              <div>
+                <p class="ladder-eyebrow">THE LADDER <span id="difficultyBadge" class="diff-badge">EASY</span></p>
+                <h2 id="ladderTitle"><span id="boardStart">FIRE</span> <span class="heading-arrow">→</span> <span id="boardTarget">COLD</span></h2>
+              </div>
+              <div class="step-counter" aria-label="Steps used"><span id="stepCount">0 / 10</span><small>STEPS</small></div>
+            </div>
+            <div id="stepDots" class="step-dots" aria-hidden="true"></div>
+
+            <div class="ladder-scroll-wrap">
+              <div id="ladderScroll" class="ladder-scroll">
+                <div id="ladderList" class="ladder-list"></div>
+              </div>
+              <div class="target-strip">
+                <span class="target-label">🎯 TARGET</span>
+                <span id="targetWord" class="target-word">COLD</span>
+                <span class="target-note">land here to win</span>
+              </div>
+            </div>
+            <div id="hardRuleNote" class="board-tip" hidden><strong>HARD RULE:</strong><span>You can't change the same letter position twice in a row.</span></div>
+          </section>
+
+          <aside class="control-panel" aria-label="Turn controls">
+            <div id="turnBanner" class="turn-banner">
+              <div id="turnPlayerBadge" class="player-badge">P1</div>
+              <div class="turn-copy">
+                <span id="turnKicker" class="turn-kicker">ON THE MARKER</span>
+                <strong id="turnPlayerName">Player 1</strong>
+                <span id="turnSub">Change one letter from FIRE</span>
+              </div>
+              <div class="target-mini">🎯 <b id="turnTarget">COLD</b></div>
+            </div>
+
+            <div class="timers">
+              <div id="roundTimerCard" class="timer-card round-timer">
+                <div class="timer-label"><span>ROUND CLOCK</span><span id="roundTimerText">60s</span></div>
+                <div class="timer-track"><div id="roundTimerBar" class="timer-bar"></div></div>
+              </div>
+              <div id="turnTimerCard" class="timer-card turn-timer">
+                <div class="timer-label"><span>TURN TIMER</span><span id="turnTimerText">20s</span></div>
+                <div class="timer-track"><div id="turnTimerBar" class="timer-bar"></div></div>
+              </div>
+            </div>
+
+            <div id="challengePanel" class="challenge-panel" hidden>
+              <div class="challenge-alarm" aria-hidden="true">🚨</div>
+              <div class="challenge-copy">
+                <span class="challenge-kicker">CHALLENGE WINDOW</span>
+                <strong><span id="challengeName">Player 2</span>, trust it?</strong>
+                <span class="challenge-sub" id="challengeSub">Hit the button if that's a bluff. No challenge? Play passes automatically.</span>
+              </div>
+              <div class="challenge-clock"><span id="challengeTimerText">10</span>s</div>
+              <div class="challenge-track"><div id="challengeBar"></div></div>
+              <button type="button" id="challengeBtn" class="challenge-btn">🚨 CHALLENGE WORD</button>
+            </div>
+
+            <form id="wordForm" class="word-form" novalidate>
+              <div class="prompt-line">
+                <span>PREVIOUS WORD</span>
+                <strong id="prevWord">FIRE</strong>
+                <span class="prompt-arrow" aria-hidden="true">→</span>
+                <span>CHANGE ONE LETTER</span>
+              </div>
+              <label for="wordInput" class="sr-only">Your word</label>
+              <div class="input-row">
+                <input id="wordInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="4" placeholder="TYPE WORD" aria-describedby="inputHint errorMsg">
+                <button id="submitBtn" type="submit" class="submit-btn">SUBMIT <span aria-hidden="true">↵</span></button>
+              </div>
+              <div id="diffPreview" class="diff-preview" aria-hidden="true"></div>
+              <div class="input-meta">
+                <span id="inputHint">4 letters · exactly one letter different</span>
+                <span id="hardRuleHint" class="hard-rule-hint" hidden></span>
+              </div>
+              <div id="errorMsg" class="error-msg" role="alert"></div>
+            </form>
+
+            <div class="roster-heading"><span>PLAYERS</span><span id="soloNote" hidden>LAST ONE STANDING</span></div>
+            <div id="roster" class="roster"></div>
+            <div class="control-tip">Unverified words are legal until someone challenges.</div>
+          </aside>
+        </div>
+        <div class="whiteboard-tray" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </main>
+  </section>
+
+</div>
+<div id="flashLayer" class="flash-layer" aria-hidden="true"></div>
+<div id="pulseLayer" class="pulse-layer" aria-hidden="true"></div>
+<div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+<div id="toastLayer" class="toast-layer" role="status" aria-live="polite"></div>
+<div id="modalOverlay" class="modal-overlay" hidden>
+  <div id="modalCard" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
