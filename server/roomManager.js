@@ -381,8 +381,20 @@ export class Room {
   resume(socket, token) {
     const player = this.findPlayerByToken(token);
     if (!player || player.left) return null;
+    const previousSocketId = player.socketId;
+    if (previousSocketId && previousSocketId !== socket.id) {
+      const previousSocket = this.io.sockets.sockets.get(previousSocketId);
+      if (previousSocket) {
+        previousSocket.leave(this.code);
+        if (previousSocket.data.roomCode === this.code && previousSocket.data.playerToken === token) {
+          previousSocket.data.roomCode = null;
+          previousSocket.data.playerToken = null;
+        }
+      }
+    }
     player.socketId = socket.id;
     player.connected = true;
+    socket.data.playerToken = player.token;
     this.attach(socket);
     if (!this.hostToken || !this.hostPlayer || !this.hostPlayer.connected) {
       if (this.hostToken === player.token || !this.hostToken) {
@@ -442,10 +454,11 @@ export class RoomManager {
     if (!room) return { ok: false, message: "That room code does not exist." };
 
     if (payload.token) {
-      const resumed = room.resume(socket, payload.token);
+      const player = room.findPlayerByToken(payload.token);
+      const resumed = player && !player.left
+        ? this.resumeSeat(socket, room, player)
+        : null;
       if (resumed) {
-        socket.data.roomCode = room.code;
-        socket.data.playerToken = resumed.token;
         return {
           ok: true,
           code: room.code,
@@ -484,10 +497,12 @@ export class RoomManager {
     const room = this.getRoom(code);
     if (!room) return { ok: false, message: "That room is no longer available." };
     if (!payload.token) return { ok: false, message: "No saved session." };
-    const player = room.resume(socket, payload.token);
+    const existingPlayer = room.findPlayerByToken(payload.token);
+    if (!existingPlayer || existingPlayer.left) {
+      return { ok: false, message: "That seat is no longer available." };
+    }
+    const player = this.resumeSeat(socket, room, existingPlayer);
     if (!player) return { ok: false, message: "That seat is no longer available." };
-    socket.data.roomCode = room.code;
-    socket.data.playerToken = player.token;
     return {
       ok: true,
       code: room.code,
@@ -510,6 +525,12 @@ export class RoomManager {
     socket.leave(code);
     this.maybeDelete(room);
     return result;
+  }
+
+  resumeSeat(socket, room, player) {
+    const sameSeat = socket.data.roomCode === room.code && socket.data.playerToken === player.token;
+    if (socket.data.roomCode && !sameSeat) this.leaveRoom(socket);
+    return room.resume(socket, player.token);
   }
 
   disconnectSocket(socket) {

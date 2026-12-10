@@ -38,6 +38,32 @@ const io = new Server(httpServer, {
 });
 
 const manager = new RoomManager(io);
+const roomRequestWindows = new Map();
+const ROOM_REQUEST_WINDOW_MS = 60_000;
+
+function allowRoomRequest(socket, action, limit) {
+  const now = Date.now();
+  const address = socket.handshake.address || "unknown";
+  const key = `${address}:${action}`;
+  let window = roomRequestWindows.get(key);
+
+  if (!window && roomRequestWindows.size >= 5000) {
+    for (const [entryKey, entry] of roomRequestWindows) {
+      if (now - entry.startedAt >= ROOM_REQUEST_WINDOW_MS) roomRequestWindows.delete(entryKey);
+    }
+    if (roomRequestWindows.size >= 5000) return false;
+  }
+
+  if (!window || now - window.startedAt >= ROOM_REQUEST_WINDOW_MS) {
+    window = { startedAt: now, count: 0 };
+    roomRequestWindows.set(key, window);
+  }
+
+  if (window.count >= limit) return false;
+  window.count += 1;
+
+  return true;
+}
 
 function reply(ack, payload) {
   if (typeof ack === "function") ack(payload);
@@ -48,6 +74,9 @@ io.on("connection", (socket) => {
   socket.data.playerToken = null;
 
   socket.on("room:create", (payload, ack) => {
+    if (!allowRoomRequest(socket, "create", 5)) {
+      return reply(ack, { ok: false, message: "Too many room requests. Please wait a minute and try again." });
+    }
     try {
       reply(ack, manager.createRoom(socket, payload || {}));
     } catch (error) {
@@ -57,6 +86,9 @@ io.on("connection", (socket) => {
   });
 
   socket.on("room:join", (payload, ack) => {
+    if (!allowRoomRequest(socket, "join", 30)) {
+      return reply(ack, { ok: false, message: "Too many room requests. Please wait a minute and try again." });
+    }
     try {
       reply(ack, manager.joinRoom(socket, payload || {}));
     } catch (error) {
